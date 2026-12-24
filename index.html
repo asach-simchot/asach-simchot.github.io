@@ -4069,7 +4069,7 @@ function renderNachas(){
   if(!$('#ncOut')){
     const opt=(l,cur)=>l.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('');
     const seg=(k,l)=>`<div class="nc-seg" role="group">${l.map(([v,t])=>`<button type="button" data-nc="${k}" data-v="${v}" aria-pressed="${NC[k]===v}">${t}</button>`).join('')}</div>`;
-    box.innerHTML=`<header class="nc-head">${NC_COR}<h2 id="nachT">לידות ונחת</h2><div class="nc-orn" aria-hidden="true"><span></span><i></i><span></span></div><p>בוגרי השיעור שזכו לחבוק בן או בת</p><div class="nc-sum" id="ncSum"></div></header>
+    box.innerHTML=`<header class="nc-head">${NC_COR}<h2 id="nachT">לידות</h2><div class="nc-orn" aria-hidden="true"><span></span><i></i><span></span></div><p>בוגרי השיעור שזכו לחבוק בן או בת</p><div class="nc-sum" id="ncSum"></div></header>
       <div class="nc-bar"><input type="search" id="ncQ" placeholder="חיפוש שם…" aria-label="חיפוש לפי שם" autocomplete="off">
       ${seg('who',[['','הכול'],['kids','עם ילדים'],['m','בנים'],['f','בנות']])}
       <label>מיון<select data-ncs="sort">${opt(NC_SORT,NC.sort)}</select></label>
@@ -5013,7 +5013,7 @@ $('#ring').addEventListener('pointerout',e=>{ if(e.target.closest('.dot')) tip.c
 
 /* ================= live presence & visits ================= */
 const LIVE={room:null,peers:[]}; let VISITS=[];
-const VIEW_LBL={births:'לידות ונחת',table:'ספר הבוגרים',cards:'כרטיסי הבוגרים',simchas:'לוח השמחות',timeline:'ציר הזמן',stats:'הנתונים',map:'המפה',tree:'העץ',log:'יומן הפעילות',inbox:'תיבת ההודעות'};
+const VIEW_LBL={births:'לידות',table:'ספר הבוגרים',cards:'כרטיסי הבוגרים',simchas:'לוח השמחות',timeline:'ציר הזמן',stats:'הנתונים',map:'המפה',tree:'העץ',log:'יומן הפעילות',inbox:'תיבת ההודעות'};
 function livePeople(){ const m=new Map(); for(const p of LIVE.peers){ const k=p.by||p.peer; const cur=m.get(k); if(!cur||p.isMe||(p.updatedAt||0)>(cur.updatedAt||0)) m.set(k,p); } return [...m.values()].sort((a,b)=>(b.isMe?1:0)-(a.isMe?1:0)); }
 function renderLive(){
   const b=$('#tnLive'); if(!b) return; const ppl=livePeople();
@@ -5174,7 +5174,7 @@ function ago(d){ if(!d) return '—'; var s=(Date.now()-new Date(d))/1000; if(s<
 function dur(ms){ ms=ms||0; var m=Math.round(ms/60000); if(ms<60000) return Math.round(ms/1000)+' שנ׳'; if(m<60) return m+' דק׳'; var h=Math.floor(m/60); return h+':'+String(m%60).padStart(2,'0')+' שע׳'; }
 function digits(p){ return String(p||'').replace(/\D/g,''); }
 function maskPh(p){ var d=digits(p); return d.length<4?'—':'•••'+d.slice(-4); }
-var VL={births:'לידות ונחת',table:'יאכנע צעטיל – טבלה',cards:'יאכנע צעטיל – כרטיסים',simchas:'יאכנע צעטיל – שמחות',timeline:'יאכנע צעטיל – ציר זמן',map:'מפה',log:'לוח פעולות',inbox:'תיבת הודעות',upcoming:'השמחות הקרובות',glance:'המחזור במבט אחד',tree:'עץ השיעור',stats:'נתוני השיעור',kvitel:'קוויטל',home:'דף הבית'};
+var VL={births:'לידות',table:'יאכנע צעטיל – טבלה',cards:'יאכנע צעטיל – כרטיסים',simchas:'יאכנע צעטיל – שמחות',timeline:'יאכנע צעטיל – ציר זמן',map:'מפה',log:'לוח פעולות',inbox:'תיבת הודעות',upcoming:'השמחות הקרובות',glance:'המחזור במבט אחד',tree:'עץ השיעור',stats:'נתוני השיעור',kvitel:'קוויטל',home:'דף הבית'};
 var RS={ok:['נכנס','ok'],ok_first:['נכנס (שם פרטי לא זוהה)','warn'],name:['הטלפון נמצא, השם לא תאם','bad'],nomatch:['טלפון לא ברשימה','bad'],input:['פרטים חסרים','no'],rate:['נחסם זמנית – יותר מדי ניסיונות','bad'],blocked:['חסום','bad']};
 var ICON={enter:'🔑',view:'👁',person:'👤',search:'🔍',click:'👆',time:'⏱',leave:'🚪'};
 
@@ -5469,7 +5469,7 @@ var tries=0; (function t(){ if(!setup()&&tries++<60) setTimeout(t,250); })();
 (function(){
   var A=window.ASACH; if(!A) return;
   var Q=[], acc={}, last=Date.now(), curKey=null, curPerson='', on=false, lastClick={l:'',t:0};
-  var LBL={births:'לידות ונחת',table:'יאכנע צעטיל – טבלה',cards:'יאכנע צעטיל – כרטיסים',simchas:'יאכנע צעטיל – שמחות',timeline:'יאכנע צעטיל – ציר זמן',map:'מפה',log:'לוח פעולות',inbox:'תיבת הודעות',upcoming:'השמחות הקרובות',glance:'המחזור במבט אחד',tree:'עץ השיעור',stats:'נתוני השיעור',kvitel:'קוויטל',home:'דף הבית'};
+  var LBL={births:'לידות',table:'יאכנע צעטיל – טבלה',cards:'יאכנע צעטיל – כרטיסים',simchas:'יאכנע צעטיל – שמחות',timeline:'יאכנע צעטיל – ציר זמן',map:'מפה',log:'לוח פעולות',inbox:'תיבת הודעות',upcoming:'השמחות הקרובות',glance:'המחזור במבט אחד',tree:'עץ השיעור',stats:'נתוני השיעור',kvitel:'קוויטל',home:'דף הבית'};
   function viewKey(){ try{ var p=document.body.dataset.page||''; if(p==='table'&&typeof S!=='undefined'&&S.view) return S.view; return p||'home'; }catch(e){ return 'home'; } }
   function person(){ try{ if(typeof D!=='undefined'&&D&&D.key&&typeof S!=='undefined'){ var r=S.rows.find(function(x){ return x._k===D.key; }); return r?(r.name||''):''; } }catch(e){} return ''; }
   function push(ev){ if(!on) return; ev.t=Date.now(); Q.push(ev); if(Q.length>=40) flush(); }
